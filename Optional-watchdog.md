@@ -63,6 +63,19 @@ The watchdog uses an in-process Android timer without a wake lock. Each check us
 
 The service can observe the reported transport mode. It cannot identify the source codec, detect an incorrect HDMI payload, measure lip sync, determine whether audio is audible, or recreate an audio track discarded by a player. If those are the symptoms, leave the interval alone and investigate the stream itself.
 
+### Measurements from the SNA release checks
+
+The figures below cover the **entire picker process** during two observation windows, including diagnostic calls. CPU time came from the process's user and system ticks at 100 ticks per second. The figures exclude the audio HAL, audio server, and playback process.
+
+| Configuration | Observed intervals | Picker CPU time | Approximate share of one core |
+| --- | --- | --- | --- |
+| Standalone, 30-second setting | 30.021–30.026 seconds over four intervals | 0.01 seconds in 122.22 seconds | 0.008% |
+| Combined, 60-second setting | 60.033–60.045 seconds over nine intervals | 0.07 seconds in 605.88 seconds | 0.012% |
+
+Neither observation window recorded a correction or failure. These very small samples have limited clock resolution. They cannot establish a difference in efficiency between the intervals or predict consumption at two seconds.
+
+Separate recovery checks deliberately cleared the live preference while the saved Passthrough choice remained active. The service restored Bypass at both the two-second and five-second settings. In contrast, an ordinary Auto request with a working hook left Bypass active without a correction. The longer-interval measurements covered timing during playback and did not inject a fault.
+
 **Source references** · [Watchdog service](https://github.com/mihir-io/Onn4K-AudioBypass/blob/v1.0.6/picker/Watchdog.java) · [Picker controls](https://github.com/mihir-io/Onn4K-AudioBypass/blob/v1.0.6/picker/Picker.java) · [Boot restoration](https://github.com/mihir-io/Onn4K-AudioBypass/blob/v1.0.6/module/service.sh) · [How Passthrough stays selected](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/How-Passthrough-stays-selected)
 
 ---

@@ -114,6 +114,21 @@ dumpsys activity service io.mihir.onn.formatpicker/.Watchdog
 
 Look for an active track with a frame counter that advances across readings. An idle configuration or an old event can describe the previous track. Compare the HAL input with the internal format, output mode, and currently received signal. A carrier's channel count can describe transport slots rather than decoded program channels.
 
+## A short example of a healthy standalone session
+
+The following values can all occur together after selecting Passthrough. They illustrate why enabling the watchdog or changing codecs is often unnecessary.
+
+```text
+onn_audio_bypass_preference             1
+db_id_droidlogic_audio_digital_mode      3
+encoded_surround_output                 0
+vendor.media.audiohal.onn_bypass        1
+digital_output_format                   bypass
+onn_audio_watchdog_enabled              0
+```
+
+Here Android is detecting formats automatically, the vendor transport is protected, and no timer is running. To determine whether the track is PCM or a bitstream, continue with the active output checks. None of these six values identifies the payload.
+
 ## Troubleshoot by symptom
 
 | Symptom | Next step |

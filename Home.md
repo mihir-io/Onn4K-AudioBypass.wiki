@@ -4,7 +4,14 @@
 
 The [v1.0.6 release](https://github.com/mihir-io/Onn4K-AudioBypass/releases/tag/v1.0.6) supports the **2024 onn 4K Pro**, device code `SNA`, on the verified Android 14 build `URO4.260304.092` (`16202347`). The **onn 4K Streaming Box**, device code `YOC`, has a [separate development port](https://github.com/mihir-io/Onn4K-AudioBypass/tree/38fcd5526daa9a5b4d23a1c5c9c2d54bb3f30f83/yoc). Its code is outside the released ZIP.
 
-## Start here
+## Where to start
+
+- **First installation** · Follow [Installation and removal](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/Installation-and-removal) before opening the picker. Check the device code and grant the included picker permission once.
+- **Unexpected PCM, DD+, or core DTS** · Start with [Audio formats and the lossless module](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/Audio-formats-and-the-lossless-module) to identify which component supplied the audio.
+- **A setting appears to have changed on its own** · Compare the saved choice, live mode, and active image in [Diagnostics](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/Diagnostics) before enabling a timer.
+- **Reviewing the implementation** · Read [Menu and firmware files](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/Menu-and-firmware-files), [Boot and HAL loading](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/Boot-and-HAL-loading), and [How Passthrough stays selected](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/How-Passthrough-stays-selected) in order.
+
+## Select a mode
 
 After installation and the one-time settings permission grant, open **Amlogic additional settings → Sound → Advanced sound settings → Select formats**.
 
@@ -48,6 +55,19 @@ Audio Bypass works independently on the supported stock firmware. It does not ad
 | [Diagnostics](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/Diagnostics) | Compare the menu, hook, service, and HDMI signal with read-only checks. |
 | [Building and verifying](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/Building-and-verifying) | Recreate the package, verify its firmware inputs, and understand the regression checks. |
 | [YOC development](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/YOC-development) | Identify the unreleased port for the onn 4K Streaming Box and its remaining validation work. |
+
+## Terms used in the guide
+
+| Term | Meaning in this project |
+| --- | --- |
+| Passthrough | The user's choice in the Amlogic format picker |
+| Bypass | The vendor transport mode requested by that choice |
+| Hook | A small change at a particular decision point in the audio HAL |
+| Overlay | A resource or file supplied in place of an underlying resource or file while the module is active |
+| Bind mount | The mechanism that makes a generated HAL file visible at the original vendor path during this boot |
+| PCM | Decoded audio samples with a channel layout, rate, and bit depth |
+| Bitstream | Compressed audio delivered for decoding at the destination |
+| Watchdog | An optional service that periodically checks the reported mode and corrects a mismatch |
 
 ## Reference version
 
