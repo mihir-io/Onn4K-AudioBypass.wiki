@@ -44,6 +44,7 @@ Audio Bypass works independently on the supported stock firmware. It does not ad
 | [Boot and HAL loading](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/Boot-and-HAL-loading) | Follow the startup checks, audio restart, first HDMI transition, and failure recovery. |
 | [How Passthrough stays selected](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/How-Passthrough-stays-selected) | Follow the saved choice through three native decision points and an audio service restart. |
 | [Optional watchdog](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/Optional-watchdog) | Choose an interval, interpret Off, Standby, and On, and read the in-memory counters. |
+| [Audio formats and the lossless module](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/Audio-formats-and-the-lossless-module) | Predict PCM and bitstream outcomes and combine Audio Bypass with the separate lossless module. |
 
 ## Reference version
 
