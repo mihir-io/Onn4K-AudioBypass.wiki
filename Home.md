@@ -43,6 +43,7 @@ Audio Bypass works independently on the supported stock firmware. It does not ad
 | [Menu and firmware files](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/Menu-and-firmware-files) | Identify the original Amlogic controls, the resource overlay, the format picker, and its permissions. |
 | [Boot and HAL loading](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/Boot-and-HAL-loading) | Follow the startup checks, audio restart, first HDMI transition, and failure recovery. |
 | [How Passthrough stays selected](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/How-Passthrough-stays-selected) | Follow the saved choice through three native decision points and an audio service restart. |
+| [Optional watchdog](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/Optional-watchdog) | Choose an interval, interpret Off, Standby, and On, and read the in-memory counters. |
 
 ## Reference version
 
