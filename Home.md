@@ -1,1 +1,39 @@
-Welcome to the Onn4K-AudioBypass wiki!
+# A field guide to Audio Bypass on onn 4K
+
+**Audio Bypass keeps the HDMI output mode you chose.** The 2024 onn 4K Pro already has a Passthrough mode in its Amlogic firmware. The Magisk module makes it accessible from the sound menu and prevents ordinary firmware requests from silently returning the audio hardware abstraction layer (HAL) to Automatic.
+
+The [v1.0.6 release](https://github.com/mihir-io/Onn4K-AudioBypass/releases/tag/v1.0.6) supports the **2024 onn 4K Pro**, device code `SNA`, on the verified Android 14 build `URO4.260304.092` (`16202347`). The **onn 4K Streaming Box**, device code `YOC`, has a [separate development port](https://github.com/mihir-io/Onn4K-AudioBypass/tree/38fcd5526daa9a5b4d23a1c5c9c2d54bb3f30f83/yoc). Its code is outside the released ZIP.
+
+## Start here
+
+After installation and the one-time settings permission grant, open **Amlogic additional settings → Sound → Advanced sound settings → Select formats**.
+
+- Choose **Passthrough** to keep the vendor output in Bypass. Leave the optional watchdog **Off** for normal use. The native hook handles mode changes directly.
+- Choose **Automatic** in the same dialog to release the preference and return to normal HDMI negotiation. **None**, **Always**, and **Manual** also release it.
+- Use Android's surround format switches to manage individual codec choices. Those switches and the Amlogic output mode control different parts of playback.
+
+## Three questions to ask about a playing track
+
+| Question | Where to look | What the answer means |
+| --- | --- | --- |
+| What did I choose? | The radio button in **Select formats** | The saved preference the module will try to honor |
+| What is the audio system doing? | The HAL's `digital_output_format` reply | The live transport mode, such as `bypass` or `auto` |
+| What reached HDMI? | The input to the HAL, the active HDMI writer, and the destination's input format | The signal for this particular stream, such as Dolby Digital, multichannel PCM, or another supported format |
+
+These answers can all be correct at once. Suppose the menu says Passthrough, Android reports Automatic, and HDMI carries 7.1 PCM. Passthrough deliberately leaves Android's surround policy at Automatic. If the player decoded the track before handing it to Android, the HAL received PCM and can pass those samples along. The original compressed track is no longer available at that point.
+
+## What Audio Bypass adds
+
+| Component | Purpose |
+| --- | --- |
+| Amlogic settings resource overlay and format picker | Present five explicit choices and a separate watchdog control |
+| Vendor audio configuration overlay | Enable the firmware's Passthrough option while retaining the device's HDMI source selectors |
+| Systemless HAL overlay | Honor an explicit Passthrough selection at mode changes and after audio service recreation |
+| Startup script and parameter helper | Establish the first route after boot, restore the saved selection, and provide a way to query the live mode |
+| Optional watchdog | Recheck the reported mode at a chosen interval if the user enables it |
+
+Audio Bypass works independently on the supported stock firmware. It does not add lossless codecs, package raw DTS-HD frames, or make an HDMI destination accept a missing format. For those routing and packaging changes, see the [TrueHD and DTS-HD MA field guide](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/wiki).
+
+## Reference version
+
+The reference implementation is [Audio Bypass v1.0.6](https://github.com/mihir-io/Onn4K-AudioBypass/tree/v1.0.6), Magisk ID `onn-stock-passthrough`. The module appears in Magisk as **onn. 4K Pro Stock Passthrough Menu**. The optional companion version supported by this release is TrueHD/DTS-HD MA **v2.6.0**.
