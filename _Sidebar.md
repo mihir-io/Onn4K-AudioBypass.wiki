@@ -3,5 +3,6 @@
 - [Audio Bypass field guide](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/Home)
 - [Installation and removal](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/Installation-and-removal)
 - [Choosing an output mode](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/Choosing-an-output-mode)
+- [Menu and firmware files](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/Menu-and-firmware-files)
 
 [Release v1.0.6](https://github.com/mihir-io/Onn4K-AudioBypass/releases/tag/v1.0.6) · [Source](https://github.com/mihir-io/Onn4K-AudioBypass/tree/v1.0.6)
