@@ -41,6 +41,7 @@ Audio Bypass works independently on the supported stock firmware. It does not ad
 | [Installation and removal](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/Installation-and-removal) | Verify the device and ZIP, grant the picker permission, upgrade, and restore the original behavior. |
 | [Choosing an output mode](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/Choosing-an-output-mode) | Compare the five choices and see exactly which Android and Amlogic settings each one changes. |
 | [Menu and firmware files](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/Menu-and-firmware-files) | Identify the original Amlogic controls, the resource overlay, the format picker, and its permissions. |
+| [Boot and HAL loading](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/Boot-and-HAL-loading) | Follow the startup checks, audio restart, first HDMI transition, and failure recovery. |
 
 ## Reference version
 
