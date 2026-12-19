@@ -5,5 +5,6 @@
 - [Choosing an output mode](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/Choosing-an-output-mode)
 - [Menu and firmware files](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/Menu-and-firmware-files)
 - [Boot and HAL loading](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/Boot-and-HAL-loading)
+- [How Passthrough stays selected](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/How-Passthrough-stays-selected)
 
 [Release v1.0.6](https://github.com/mihir-io/Onn4K-AudioBypass/releases/tag/v1.0.6) · [Source](https://github.com/mihir-io/Onn4K-AudioBypass/tree/v1.0.6)
