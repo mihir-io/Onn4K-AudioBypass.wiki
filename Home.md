@@ -47,6 +47,7 @@ Audio Bypass works independently on the supported stock firmware. It does not ad
 | [Audio formats and the lossless module](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/Audio-formats-and-the-lossless-module) | Predict PCM and bitstream outcomes and combine Audio Bypass with the separate lossless module. |
 | [Diagnostics](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/Diagnostics) | Compare the menu, hook, service, and HDMI signal with read-only checks. |
 | [Building and verifying](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/Building-and-verifying) | Recreate the package, verify its firmware inputs, and understand the regression checks. |
+| [YOC development](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/YOC-development) | Identify the unreleased port for the onn 4K Streaming Box and its remaining validation work. |
 
 ## Reference version
 
