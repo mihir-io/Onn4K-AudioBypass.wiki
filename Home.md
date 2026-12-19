@@ -34,6 +34,12 @@ These answers can all be correct at once. Suppose the menu says Passthrough, And
 
 Audio Bypass works independently on the supported stock firmware. It does not add lossless codecs, package raw DTS-HD frames, or make an HDMI destination accept a missing format. For those routing and packaging changes, see the [TrueHD and DTS-HD MA field guide](https://github.com/mihir-io/Onn4K-TrueHD-DTS-HD-MA-enabler/wiki).
 
+## Guide to the chapters
+
+| Chapter | What you can do |
+| --- | --- |
+| [Installation and removal](https://github.com/mihir-io/Onn4K-AudioBypass/wiki/Installation-and-removal) | Verify the device and ZIP, grant the picker permission, upgrade, and restore the original behavior. |
+
 ## Reference version
 
 The reference implementation is [Audio Bypass v1.0.6](https://github.com/mihir-io/Onn4K-AudioBypass/tree/v1.0.6), Magisk ID `onn-stock-passthrough`. The module appears in Magisk as **onn. 4K Pro Stock Passthrough Menu**. The optional companion version supported by this release is TrueHD/DTS-HD MA **v2.6.0**.
